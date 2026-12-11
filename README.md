@@ -1,17 +1,34 @@
-# word_crush
+# Word Crush: Turkish Word Puzzle
 
-A new Flutter project.
+A mobile word game in Flutter. You drag across neighboring letters on a grid to form Turkish words; valid words disappear, new letters fall in, and you score points. Words are checked against a Turkish dictionary of about 49,000 words.
 
-## Getting Started
+## Gameplay
 
-This project is a starting point for a Flutter application.
+- **Grid:** 6×6, 8×8 or 10×10
+- **Moves:** 15, 20 or 25 per game
+- **Words:** select at least 3 touching letters. A word that isn't in the dictionary still costs a move.
+- **Market:** spend gold (10,000 to start) on jokers
+- **Jokers:**
+  - *Lollipop:* removes one letter
+  - *Wheel:* clears the whole row and column of the tapped letter
+  - *Swap:* swaps two neighboring letters
+- **Scoreboard:** each game's date, score, duration, word count and longest word
 
-A few resources to get you started if this is your first Flutter project:
+The username, gold, jokers and scoreboard are stored on the device with `shared_preferences`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Screens
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Splash → login (username) → main menu → game settings → game, plus market and scoreboard.
+
+## Run
+
+```sh
+flutter pub get
+flutter run
+```
+
+The dictionary is in `assets/sozluk.txt`.
+
+## Stack
+
+Flutter · Dart · shared_preferences
